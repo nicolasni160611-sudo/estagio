@@ -1,0 +1,1273 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jogos com JavaScript | ETEC</title>
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at top, #102040 0%, #050812 45%, #02040a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+
+        /* =========================================================
+           FUNDO TECNOLÓGICO
+        ========================================================= */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.18;
+
+            background-image:
+                linear-gradient(rgba(0, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.08) 1px, transparent 1px);
+
+            background-size: 45px 45px;
+
+            mask-image: linear-gradient(to bottom, black, transparent);
+            z-index: -1;
+        }
+
+
+        /* =========================================================
+           CABEÇALHO
+        ========================================================= */
+
+        header {
+            position: relative;
+            padding: 80px 20px 70px;
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(0, 20, 45, 0.95),
+                    rgba(2, 6, 15, 0.75)
+                );
+
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+
+            overflow: hidden;
+        }
+
+
+        header::before {
+            content: "";
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            background: rgba(0, 220, 255, 0.12);
+
+            border-radius: 50%;
+
+            filter: blur(100px);
+
+            top: -300px;
+            left: 50%;
+
+            transform: translateX(-50%);
+        }
+
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+
+        .mini-title {
+            color: #00eaff;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+
+        header h1 {
+            font-size: clamp(42px, 7vw, 78px);
+            font-weight: 900;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #00eaff,
+                    #ffffff,
+                    #7b61ff,
+                    #00eaff
+                );
+
+            background-size: 300%;
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+
+            animation: gradientMove 6s infinite linear;
+
+            text-shadow: 0 0 30px rgba(0, 234, 255, 0.15);
+        }
+
+
+        @keyframes gradientMove {
+
+            0% {
+                background-position: 0%;
+            }
+
+            100% {
+                background-position: 300%;
+            }
+
+        }
+
+
+        header p {
+            max-width: 750px;
+            margin: 25px auto 0;
+
+            color: #b8c7d9;
+
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+
+        .header-line {
+            width: 100px;
+            height: 3px;
+
+            margin: 30px auto 0;
+
+            background: #00eaff;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 0 10px #00eaff,
+                0 0 30px #00eaff;
+        }
+
+
+        /* =========================================================
+           CONTEÚDO
+        ========================================================= */
+
+        main {
+            width: min(1400px, 92%);
+            margin: 70px auto;
+        }
+
+
+        /* =========================================================
+           CATEGORIAS
+        ========================================================= */
+
+        .category {
+            margin-bottom: 75px;
+        }
+
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            margin-bottom: 28px;
+
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+
+        .category-title::before {
+            content: "";
+
+            width: 5px;
+            height: 35px;
+
+            background: #00eaff;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 0 10px #00eaff,
+                0 0 25px rgba(0, 234, 255, 0.6);
+        }
+
+
+        .category-title span {
+            color: #00eaff;
+        }
+
+
+        /* =========================================================
+           GRID
+        ========================================================= */
+
+        .games-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 25px;
+        }
+
+
+        /* =========================================================
+           CARD
+        ========================================================= */
+
+        .game-card {
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(15, 25, 45, 0.95),
+                    rgba(5, 10, 22, 0.95)
+                );
+
+            border: 1px solid rgba(0, 234, 255, 0.16);
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            display: flex;
+            flex-direction: column;
+
+            min-height: 470px;
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.3);
+
+            transition:
+                transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+        }
+
+
+        .game-card:hover {
+            transform: translateY(-9px);
+
+            border-color: rgba(0, 234, 255, 0.65);
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                0 0 25px rgba(0, 234, 255, 0.13);
+        }
+
+
+        /* =========================================================
+           IMAGEM
+        ========================================================= */
+
+        .game-image {
+            height: 200px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background: #050812;
+        }
+
+
+        .game-image img {
+            width: 100%;
+            height: 100%;
+
+            display: block;
+
+            object-fit: cover;
+            object-position: center;
+
+            transition:
+                transform 0.5s ease,
+                filter 0.5s ease;
+        }
+
+
+        .game-card:hover .game-image img {
+            transform: scale(1.07);
+
+            filter:
+                brightness(1.08)
+                saturate(1.1);
+        }
+
+
+        .game-image::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0.05),
+                    rgba(0, 0, 0, 0.7)
+                );
+
+            pointer-events: none;
+        }
+
+
+        /* =========================================================
+           TAG
+        ========================================================= */
+
+        .tag {
+            position: absolute;
+
+            top: 13px;
+            left: 13px;
+
+            z-index: 5;
+
+            padding: 7px 12px;
+
+            border-radius: 30px;
+
+            font-size: 10px;
+            font-weight: bold;
+
+            letter-spacing: 1.3px;
+
+            color: #ffffff;
+
+            background: rgba(0, 8, 18, 0.78);
+
+            border: 1px solid rgba(0, 234, 255, 0.45);
+
+            backdrop-filter: blur(10px);
+
+            box-shadow:
+                0 0 15px rgba(0, 234, 255, 0.15);
+        }
+
+
+        /* =========================================================
+           CONTEÚDO DO CARD
+        ========================================================= */
+
+        .game-content {
+            padding: 22px;
+
+            display: flex;
+            flex-direction: column;
+
+            flex: 1;
+        }
+
+
+        .game-content h3 {
+            font-size: 21px;
+
+            margin-bottom: 12px;
+
+            color: #ffffff;
+        }
+
+
+        .game-content p {
+            color: #aab7c8;
+
+            font-size: 14px;
+
+            line-height: 1.65;
+
+            flex: 1;
+        }
+
+
+        /* =========================================================
+           BOTÃO JOGAR
+        ========================================================= */
+
+        .play-button {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 13px 18px;
+
+            border-radius: 10px;
+
+            text-decoration: none;
+
+            color: #001017;
+
+            background: #00eaff;
+
+            font-size: 14px;
+            font-weight: 800;
+
+            letter-spacing: 0.5px;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+        }
+
+
+        .play-button:hover {
+            transform: translateY(-2px);
+
+            background: #ffffff;
+
+            box-shadow:
+                0 0 15px #00eaff,
+                0 0 35px rgba(0, 234, 255, 0.45);
+        }
+
+
+        .play-button::after {
+            content: " →";
+
+            font-size: 18px;
+
+            margin-left: 7px;
+        }
+
+
+        /* =========================================================
+           RODAPÉ
+        ========================================================= */
+
+        footer {
+            margin-top: 90px;
+
+            padding: 45px 20px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(5, 10, 22, 0.5),
+                    #02040a
+                );
+
+            border-top: 1px solid rgba(0, 234, 255, 0.15);
+        }
+
+
+        footer h2 {
+            font-size: 20px;
+
+            margin-bottom: 10px;
+
+            color: #00eaff;
+        }
+
+
+        footer p {
+            color: #78879a;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        .developer {
+            margin-top: 20px;
+
+            color: #ffffff;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================================================
+           RESPONSIVIDADE
+        ========================================================= */
+
+        @media (max-width: 700px) {
+
+            header {
+                padding: 60px 18px 50px;
+            }
+
+            header p {
+                font-size: 15px;
+            }
+
+            main {
+                width: 94%;
+                margin-top: 50px;
+            }
+
+            .category-title {
+                font-size: 22px;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-card {
+                min-height: auto;
+            }
+
+            .game-image {
+                height: 210px;
+            }
+
+        }
+
+
+        @media (min-width: 1100px) {
+
+            .games-grid {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         CABEÇALHO
+    ========================================================= -->
+
+    <header>
+
+        <div class="header-content">
+
+            <div class="mini-title">
+                ETEC • INFORMÁTICA PARA INTERNET
+            </div>
+
+            <h1>
+                Jogos com JavaScript
+            </h1>
+
+            <p>
+                Jogos desenvolvidos pelos alunos do 1º ano do Ensino Médio
+                integrado ao técnico em Informática para Internet.
+            </p>
+
+            <div class="header-line"></div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================================
+         ÁREA PRINCIPAL
+    ========================================================= -->
+
+    <main>
+
+
+        <!-- =====================================================
+             AÇÃO E HERÓIS
+        ====================================================== -->
+
+        <section class="category">
+
+            <h2 class="category-title">
+                <span>01</span>
+                Ação e Heróis
+            </h2>
+
+
+            <div class="games-grid">
+
+
+                <!-- SPIDER MAN -->
+
+                <article class="game-card">
+
+                    <div class="game-image spiderman">
+
+                        <span class="tag">AÇÃO</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYtW-88MGnJaHn6fu8rxz1Y8_jmB2Ho_3ubEcFXGoDTQ&s=10"
+                            alt="Spider Man">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Spider Man</h3>
+
+                        <p>
+                            Aventura inspirada no herói aracnídeo e em Miles Morales,
+                            focada em ação e agilidade.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://ianfillype.github.io/SpiderMan-and-Miles-Morales-/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Spider Man
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- SPIDER-MAN VS VENOM -->
+
+                <article class="game-card">
+
+                    <div class="game-image venom">
+
+                        <span class="tag">COMBATE</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTloc1YtodOqXl3oImvY_RZ11AIvRLyI507S6PLkOi4dw&s=10"
+                            alt="Spider-Man vs Venom">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Spider-Man vs Venom</h3>
+
+                        <p>
+                            Jogo de combate ou plataforma que revive a clássica
+                            rivalidade entre o herói de Nova York e o simbionte Venom.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://otaviohss2000-cmyk.github.io/Spider-Man-vs-Venom/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Spider-Man vs Venom
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CLÁSSICOS REFORMULADOS E ARCADE
+        ====================================================== -->
+
+        <section class="category">
+
+            <h2 class="category-title">
+                <span>02</span>
+                Clássicos Reformulados e Arcade
+            </h2>
+
+
+            <div class="games-grid">
+
+
+                <!-- PAC-MAN NEON -->
+
+                <article class="game-card">
+
+                    <div class="game-image pacman">
+
+                        <span class="tag">ARCADE</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHXd9eAE0N39geYPX6cgF4hTJ2qXFC0IvEDwGMCj72wA&s=10"
+                            alt="Pac-Man Neon">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Pac-Man Neon</h3>
+
+                        <p>
+                            O clássico jogo de comer pastilhas e fugir de fantasmas,
+                            mas com um visual moderno e brilhante em estilo neon.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://yschavareto5-ctrl.github.io/estagioo/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Pac-Man Neon
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- PAC-NUMBER -->
+
+                <article class="game-card">
+
+                    <div class="game-image pacnumber">
+
+                        <span class="tag">MATEMÁTICA</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl-dXhJnO_hf7nWQTzGF8857SJWusFDypSVrC2XRYTUg&s=10"
+                            alt="Pac-Number">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Pac-Number</h3>
+
+                        <p>
+                            Uma variação criativa e matemática inspirada nas
+                            mecânicas de labirinto do Pac-Man original.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://pedroschumann33-commits.github.io/fetec23/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Pac-Number
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- BOM VELHINHO -->
+
+                <article class="game-card">
+
+                    <div class="game-image santa">
+
+                        <span class="tag">AVENTURA</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv7NP5esPjMiePDPwvUkSgt5A37-fIwwGicFFe5EIG-w&s=10"
+                            alt="Bom Velhinho">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Bom Velhinho</h3>
+
+                        <p>
+                            Uma coletânea ou jogo temático focado em fases
+                            divertidas comandadas pela figura do Papai Noel.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://joaofelipedeoliveira730-lab.github.io/GAMESDOVELHO/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Bom Velhinho
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             RITMO, PLATAFORMA E REFLEXOS
+        ====================================================== -->
+
+        <section class="category">
+
+            <h2 class="category-title">
+                <span>03</span>
+                Ritmo, Plataforma e Reflexos
+            </h2>
+
+
+            <div class="games-grid">
+
+
+                <!-- GEOMETRY DASH -->
+
+                <article class="game-card">
+
+                    <div class="game-image geometry">
+
+                        <span class="tag">RITMO</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTja4FK8AsXH2R_qgYcNZIdVZZBoH8x1L8qJYp1SeBV3g&s=10"
+                            alt="Geometry Dash">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Geometry Dash</h3>
+
+                        <p>
+                            Jogo de plataforma baseado em ritmo onde você deve
+                            saltar por obstáculos pontiagudos no tempo certo da música.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://gabrieloolls.github.io/jogo/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Geometry Dash
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- BLOCO SORRIDENTE -->
+
+                <article class="game-card">
+
+                    <div class="game-image smile">
+
+                        <span class="tag">REMIX</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqtDxqRQ8GPSUVMsfOx1hjnWDps2ZqUaVLCI2TAU1WuQ&s=10"
+                            alt="Bloco Sorridente">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Bloco Sorridente</h3>
+
+                        <p>
+                            Um remix personalizado inspirado nas mecânicas
+                            desafiadoras e no estilo visual de Geometry Dash.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://muriloantonioalmeida12-bot.github.io/geometry-dash-remix/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Bloco Sorridente
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- PARKOUR MÁGICO -->
+
+                <article class="game-card">
+
+                    <div class="game-image parkour">
+
+                        <span class="tag">PARKOUR</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk0OJZlG4lWMwMTV8TNgfQEWxw3-TVjYzslLqER2dzYQ&s"
+                            alt="Parkour Mágico">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Parkour Mágico</h3>
+
+                        <p>
+                            Desafio de plataforma onde o objetivo é saltar entre
+                            obstáculos usando agilidade e elementos mágicos.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://davilanche9-dotcom.github.io/Parkour-M-gico/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Parkour Mágico
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CORREDORES INFINITOS E FUGA
+        ====================================================== -->
+
+        <section class="category">
+
+            <h2 class="category-title">
+                <span>04</span>
+                Corredores Infinitos e Fuga (Runner)
+            </h2>
+
+
+            <div class="games-grid">
+
+
+                <!-- DINO RUNNER -->
+
+                <article class="game-card">
+
+                    <div class="game-image dino">
+
+                        <span class="tag">RUNNER</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA6NJovqK_EkxsnUwPfW7grLQg0Zxay-UGvhR9NIoyew&s=10"
+                            alt="Dino Runner">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Dino Runner</h3>
+
+                        <p>
+                            O famoso jogo do dinossauro do Google Chrome, onde
+                            você corre sem parar desviando de cactos e pterodáctilos.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://kauangamer845-art.github.io/dino-runner/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Dino Runner
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- DOGGY ESCAPE -->
+
+                <article class="game-card">
+
+                    <div class="game-image doggy">
+
+                        <span class="tag">FUGA</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjyJWzvZe2-cQvo6PHYDxVzj-R7Lt3BOHYONjMcPDOOA&s=10"
+                            alt="Doggy Escape">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Doggy Escape</h3>
+
+                        <p>
+                            Jogo casual de esquiva e velocidade focado na fuga
+                            de um cachorrinho simpático.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://calopsitadomal20-hue.github.io/jogocachorrinho/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Doggy Escape
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             COOPERATIVO E RPG
+        ====================================================== -->
+
+        <section class="category">
+
+            <h2 class="category-title">
+                <span>05</span>
+                Cooperativo e RPG
+            </h2>
+
+
+            <div class="games-grid">
+
+
+                <!-- TEMPLO DOS ELEMENTOS -->
+
+                <article class="game-card">
+
+                    <div class="game-image elements">
+
+                        <span class="tag">COOPERATIVO</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSA-idVsb4hL1pzZ5_GC2MijEYpcO67DJn0L3U3CLykw&s=10"
+                            alt="Templo dos elementos">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Templo dos elementos</h3>
+
+                        <p>
+                            Jogo de quebra-cabeça e plataforma cooperativo baseado
+                            no clássico "Fireboy and Watergirl" (Foguinho e Aguinha).
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://waguinhodinosauro-tech.github.io/Foguinho-e-Aguinha/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Templo dos elementos
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- POKÉMON FIRERED -->
+
+                <article class="game-card">
+
+                    <div class="game-image pokemon">
+
+                        <span class="tag">RPG</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuyAnLM8LOP3HX57f7Y8bII6YrC1Acs9kCmxfqGQ9YUg&s=10"
+                            alt="Pokémon FireRed">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Pokémon FireRed</h3>
+
+                        <p>
+                            Adaptação ou emulação do clássico RPG de Game Boy
+                            Advance para capturar e batalhar com monstrinhos de bolso.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://joaopedromunhoz010-ops.github.io/P-k-mon-FireRed-java-escola/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Pokémon FireRed
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CRIATIVIDADE E ESPORTES
+        ====================================================== -->
+
+        <section class="category">
+
+            <h2 class="category-title">
+                <span>06</span>
+                Criatividade e Esportes
+            </h2>
+
+
+            <div class="games-grid">
+
+
+                <!-- MINECRAFT -->
+
+                <article class="game-card">
+
+                    <div class="game-image minecraft">
+
+                        <span class="tag">SANDBOX</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOIYOpNi1zhARrtGQbIP0cvaJHxhOE7NQCGTO_VNczuw&s=10"
+                            alt="Minecraft">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Minecraft</h3>
+
+                        <p>
+                            Versão inspirada no famoso jogo de blocos voltada para
+                            exploração, sobrevivência ou construção livre.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://eloh017.github.io/JOGO-MINECRAFT/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Minecraft
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- REI DA MESA -->
+
+                <article class="game-card">
+
+                    <div class="game-image billiards">
+
+                        <span class="tag">ESPORTE</span>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmrvyf72afF5DlTdwRDpPgdtwUQwXEv-MADb-oi3llbQ&s=10"
+                            alt="Rei da mesa">
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <h3>Rei da mesa</h3>
+
+                        <p>
+                            Simulador virtual de bilhar (sinuca) feito para testar
+                            sua mira, física e ângulos nas tacadas.
+                        </p>
+
+                        <a
+                            class="play-button"
+                            href="https://kallebrafael.github.io/JogoBilharETEC/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Jogar Rei da mesa
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================================
+         RODAPÉ
+    ========================================================= -->
+
+    <footer>
+
+        <h2>
+            Etec Darcy Pereira de Moraes
+        </h2>
+
+        <p>
+            1º ano – Informática para Internet
+        </p>
+
+        <p class="developer">
+            Desenvolvido por
+             Nicolas Guilherme De Almeida Ferreira
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
+```
